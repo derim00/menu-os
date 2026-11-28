@@ -6099,10 +6099,10 @@ index 0000000000..836be998a8
 +#endif
 diff --git a/epsilon/apps/home/ds/shell.cpp b/epsilon/apps/home/ds/shell.cpp
 new file mode 100644
-index 0000000000..c1760c4680
+index 0000000000..d703eded90
 --- /dev/null
 +++ b/epsilon/apps/home/ds/shell.cpp
-@@ -0,0 +1,3616 @@
+@@ -0,0 +1,3620 @@
 +#include "shell.h"
 +
 +#include <apps/apps_container.h>
@@ -8569,14 +8569,18 @@ index 0000000000..c1760c4680
 +
 +void renderAbout(Band& b) {
 +  const Theme& t = T();
-+  logo(b, 160, 66, 56);
-+  txt(b, "MENU-OS", 160, 102, t.fg, true, Align::Center);
-+  txt(b, "version 1.0", 160, 122, t.sub, false, Align::Center);
-+  txt(b, "Userland pour NumWorks n0110, n0115, n0120", 160, 140, t.fg, false,
++  logo(b, 160, 56, 44);
++  txt(b, "MENU-OS", 160, 84, t.fg, true, Align::Center);
++  txt(b, "version 1.0", 160, 103, t.sub, false, Align::Center);
++  txt(b, "Userland pour NumWorks n0110, n0115, n0120", 160, 119, t.fg, false,
 +      Align::Center);
-+  txt(b, "Un menu complet, simple et personnalisable", 160, 156, t.sub,
++  txt(b, "Un menu complet, simple et personnalisable", 160, 134, t.sub,
 +      false, Align::Center);
-+  heart(b, 160, 180, 7, 0xE5383B);
++  txt(b, "Fait par irationnel", 160, 154, t.fg, true,
++      Align::Center);
++  txt(b, "Idée et plan faits par soldot 50", 160, 172, t.fg, false,
++      Align::Center);
++  heart(b, 160, 192, 6, 0xE5383B);
 +  char line1[64], n[12];
 +  strlcpy(line1, "Mémoire libre : ", sizeof(line1));
 +  int free = s_photo ? 41250 : static_cast<int>(FS->availableSize());
@@ -8586,7 +8590,7 @@ index 0000000000..c1760c4680
 +  intToStr(n, batteryPercent());
 +  strlcat(line1, n, sizeof(line1));
 +  strlcat(line1, " %", sizeof(line1));
-+  txt(b, line1, 160, 198, t.sub, false, Align::Center);
++  txt(b, line1, 160, 205, t.sub, false, Align::Center);
 +}
 +
 +void renderBoot(Band& b) {
